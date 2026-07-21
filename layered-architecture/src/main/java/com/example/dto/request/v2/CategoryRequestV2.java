@@ -1,0 +1,24 @@
+package com.example.dto.request.v2;
+
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+/**
+ * DTO de entrada de la API **v2**: añade el campo 'priority'.
+ */
+public record CategoryRequestV2(
+
+        @NotBlank(message = "El nombre es obligatorio")
+        @Size(max = 100, message = "El nombre no puede exceder 100 caracteres")
+        String name,
+
+        @Size(max = 255, message = "La descripción no puede exceder 255 caracteres")
+        String description,
+
+        Boolean active,
+
+        @Min(value = 0, message = "La prioridad no puede ser negativa")
+        Integer priority
+) {
+}

@@ -1,0 +1,29 @@
+# Configuración de Categories API (Arquitectura Hexagonal)
+# En producción, los valores sensibles vendrían de variables de entorno / vault.
+spring:
+  application:
+    name: categories-api-hexagonal
+  datasource:
+    url: jdbc:sqlserver://${DB_HOST}:${DB_PORT};databaseName=ExampleDB;encrypt=true;trustServerCertificate=true
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  jpa:
+    # 'validate' garantiza que las entidades JPA coincidan con el esquema migrado por Flyway.
+    # NUNCA usar 'update'/'create': el esquema solo cambia por migraciones versionadas.
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.SQLServerDialect
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+server:
+  port: 8082
+
+logging:
+  level:
+    root: info

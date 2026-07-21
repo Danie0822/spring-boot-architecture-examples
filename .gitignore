@@ -1,0 +1,63 @@
+# ============================================================
+# .gitignore — Java / Spring Boot / Maven
+# ============================================================
+
+# ── Compilados y build ──
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# ── Maven ──
+.mvn/
+mvnw
+mvnw.cmd
+pom.xml.releaseBackup
+release.properties
+
+# ── IDE ──
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+bin/
+
+# ── OS ──
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# ── SENSIBLE: NUNCA commitear credenciales reales ──
+# Variables de entorno locales (dotenv, vault...)
+.env
+.env.*
+!.env.example
+
+# Configuraciones locales que podrian contener passwords reales
+application-local.yml
+application-local.properties
+application-dev-real.yml
+application-dev-real.properties
+application-prod.yml
+application-prod.properties
+
+# Cualquier override de config que alguien cree con credenciales
+*-credentials.yml
+*-credentials.properties
+*-secrets.yml
+*-secrets.properties
+secrets/
+credentials/
+
+# ⚠️  Las credenciales de BD en application.yml y application.properties
+#     ya estan parametrizadas con ${DB_USER:...} / ${DB_PASSWORD:...}
+#     Si en algun momento llegan a hardcodearse, añadir aqui:
+#     ! application*.yml  (descomentar SOLO tras mover credenciales a env vars)
